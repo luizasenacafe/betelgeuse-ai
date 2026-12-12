@@ -85,3 +85,40 @@ dialog strong{color:#ffd9c4;font-weight:500}
   .tool-chip{padding:6px 8px;font-size:12px}
   #tuning-open span:last-child{display:none}
 }
+
+/* ---------------------------------------------------------------- */
+/* Live star (star.js) and the glass interface in front of it        */
+/* ---------------------------------------------------------------- */
+#star{position:absolute;inset:0;width:100%;height:100%;display:none}
+.cosmos.live #star{display:block}
+.cosmos.live .supergiant,.cosmos.live .stellar-haze{display:none}
+.cosmos.live .cosmic-shade{background:linear-gradient(90deg,#060406b8,transparent 46%),linear-gradient(0deg,#060406d9,transparent 38%)}
+.cosmos.live .grain{opacity:.06}
+
+/* Panels let the star glow through and catch its light on the top edge. */
+.sidebar{background:linear-gradient(180deg,#0a070ab8,#08060ad9);border-right-color:#ffb89522;backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15)}
+.topbar{background:linear-gradient(180deg,#08060a8c,transparent);border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.mode-card,.composer,.messages{background:linear-gradient(160deg,#1c0d0e7a,#0c080d9e);border-color:#ffc9b030;backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);box-shadow:inset 0 1px 0 #ffd9c426,0 18px 50px #00000059}
+.mode-card:hover{background:linear-gradient(160deg,#3a151580,#140a0fa8);border-color:#ffc9a880;box-shadow:inset 0 1px 0 #ffd9c440,0 22px 60px #0000006b,0 0 40px #ff5a2a1f}
+.messages{background:linear-gradient(160deg,#150a0cb8,#0a070bcf)}
+.persona-pill,.suggestions button,.connection-badge,.tool-chip{background:#12090c99;border-color:#ffc9b02e}
+.persona-pill.selected{background:linear-gradient(120deg,#7a2a1c99,#3a141899);border-color:#ffb895;box-shadow:0 0 22px #ff5a2a33}
+#send{background:linear-gradient(180deg,#ffc9a0,#f08a5c);box-shadow:0 0 18px #ff6a3340}
+.new-chat{background:linear-gradient(100deg,#ff8a5a24,#ff8a5a0a);border-color:#ffb89555}
+.nav.active{background:linear-gradient(90deg,#ff8a5a1f,transparent)}
+.brand-star{color:#ffb895;filter:drop-shadow(0 0 14px #ff6a3388)}
+
+/* Welcome copy sits on the star's face: larger, calmer, strongly anchored. */
+.welcome{text-shadow:0 2px 26px #000,0 0 60px #000c,0 1px 3px #000c}
+.welcome .eyebrow{color:#ffd9c4;letter-spacing:3px;margin-top:6vh}
+.welcome h1{font-size:clamp(38px,4.6vw,68px);letter-spacing:-2.4px;line-height:1.06;margin:14px 0 20px}
+.welcome h1 em{color:#ffc9a8;text-shadow:0 2px 30px #000,0 0 50px #ff5a2a55}
+.intro{color:#f3e6e2;margin-bottom:30px}
+.strip-label{color:#f3cfc2}
+@media(max-width:800px){.welcome .eyebrow{margin-top:2vh}.welcome h1{font-size:40px;letter-spacing:-1.6px}}
+@media(max-width:480px){.welcome h1{font-size:35px}}
+@media(min-width:1200px){.welcome h1{font-size:clamp(54px,4.6vw,68px)}}
+
+/* Soft shade behind the headline so it reads on the bright photosphere. */
+.welcome{position:relative}
+.welcome::before{content:"";position:absolute;z-index:-1;left:50%;top:2vh;width:min(780px,96%);height:300px;transform:translateX(-50%);background:radial-gradient(ellipse at center,#0a0406b3,#0a040666 45%,transparent 72%);filter:blur(12px);pointer-events:none}

@@ -1,5 +1,11 @@
 # Changelog
 
+## Live star — 2026-12-12
+
+- Replaced the static background with a real-time red supergiant (`web/star.js`, WebGL): convective cells, glowing fissures, limb darkening, corona, pulsation, and pointer parallax. It dims behind conversations and brightens while the model generates.
+- The original artwork remains as the fallback when WebGL is unavailable; the motion toggle and reduced-motion preference freeze the star.
+- Refined the glass panels and welcome typography.
+
 ## GitHub Pages and web 0.5 — 2026-12-12
 
 - Moved the website to GitHub Pages (`web/` deployed by a workflow) and renamed the repository to `betelgeuse-ai`.

@@ -457,6 +457,7 @@ function render() {
   const list = pending ? [...turns, pending] : turns;
   $('welcome').hidden = list.length > 0; box.hidden = list.length === 0;
   document.querySelector('.suggestions').hidden = list.length > 0;
+  window.stellar?.setDim(list.length ? 0.55 : 1);
   list.forEach((turn, index) => {
     const article = document.createElement('article'); article.className = 'message ' + turn.role;
     const title = document.createElement('div'); title.className = 'message-label';
@@ -500,7 +501,7 @@ $('chat-nav').onclick = () => $('prompt').focus(); $('current-chat').onclick = (
 document.querySelectorAll('[data-prompt]').forEach(b => b.onclick = () => { $('prompt').value = b.dataset.prompt; $('prompt').focus(); });
 
 function setBusy(value) {
-  busy = value; $('send').hidden = value; $('stop').hidden = !value; $('prompt').disabled = value;
+  busy = value; window.stellar?.setActivity(value); $('send').hidden = value; $('stop').hidden = !value; $('prompt').disabled = value;
   document.querySelectorAll('[data-mode],#new-chat,#connect-nav,#connection-badge,#model-shortcut,#persona-chip,#personas-nav,.persona-pill').forEach(b => b.disabled = value);
 }
 function delay(ms, signal) {
@@ -671,36 +672,21 @@ $('privacy-link').onclick = () => showGuide('privacy');
 /* ------------------------------------------------------------------ */
 /* Background stars and motion                                         */
 /* ------------------------------------------------------------------ */
-const canvas = $('stars'), ctx = canvas.getContext('2d');
+// The star itself is drawn by star.js; this section only owns the motion preference.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = reduced.matches, frame = 0, points = [];
-function resize() {
-  const ratio = Math.min(devicePixelRatio || 1, 2);
-  canvas.width = innerWidth * ratio; canvas.height = innerHeight * ratio; ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  points = Array.from({ length: Math.min(200, Math.floor(innerWidth * innerHeight / 7000)) }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * .9 + .2, phase: Math.random() * 6.28 }));
-  draw();
-}
-function draw(time = 0) {
-  ctx.clearRect(0, 0, innerWidth, innerHeight);
-  for (const s of points) {
-    ctx.fillStyle = 'rgba(210,225,255,' + (.25 + (Math.sin(time * .0005 + s.phase) + 1) * .2) + ')';
-    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-  }
-}
-function animate(time) { draw(time); if (!paused && !document.hidden) frame = requestAnimationFrame(animate); }
+let paused = reduced.matches;
 document.querySelector('.topbar').insertBefore($('motion-toggle'), $('connection-badge'));
 function applyMotion() {
   document.body.classList.toggle('paused', paused || document.hidden);
   $('motion-toggle').querySelector('span').textContent = paused ? 'Ativar movimento' : 'Pausar movimento';
   $('motion-toggle').setAttribute('aria-pressed', String(paused));
-  cancelAnimationFrame(frame);
-  if (!paused && !document.hidden) frame = requestAnimationFrame(animate);
+  window.stellar?.setPaused(paused || document.hidden);
 }
 $('motion-toggle').onclick = () => { paused = !paused; applyMotion(); };
 reduced.addEventListener('change', () => { paused = reduced.matches; applyMotion(); });
-document.addEventListener('visibilitychange', applyMotion); window.addEventListener('resize', resize);
+document.addEventListener('visibilitychange', applyMotion);
 
-renderPersonaUi(); render(); resize(); applyMotion();
+renderPersonaUi(); render(); applyMotion();
 
 /* ------------------------------------------------------------------ */
 /* Optional page tool for browser assistants                           */

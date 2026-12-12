@@ -19,7 +19,7 @@ A privacy-focused AI chat application with a cinematic web interface, a native W
 - **Create your own AIs.** A persona gallery stores named AIs with an avatar, instructions, creativity, response length, and an optional preferred model. Export and import the gallery as JSON to share it. The desktop also supports separate profiles and local conversation history.
 - **Steer every answer.** Regenerate a reply, edit an earlier message, tune temperature and length per conversation, and stop generation. Stopping cancels the job on the gateway and closes the upstream request.
 - **Share a self-hosted server.** Issue and revoke individual keys through a local control panel. A bounded job queue accommodates slow inference without holding a single tunnel request open.
-- **Control the experience.** An animated red-supergiant illustration, translucent panels, responsive layouts, reduced-motion controls, and connection tutorials support the web experience.
+- **Control the experience.** A red supergiant rendered in real time behind the interface (with a static fallback), translucent panels, responsive layouts, reduced-motion controls, and connection tutorials support the web experience.
 
 ## Project at a glance
 

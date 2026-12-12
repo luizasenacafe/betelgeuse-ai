@@ -23,4 +23,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --check web/app.js
+      - run: node --check web/star.js
       - run: test -s web/downloads/Manual-Betelgeuse.pdf
