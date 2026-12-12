@@ -1,0 +1,87 @@
+/* Persona gallery, message controls, response tuning and manual links. */
+
+/* Composer tools */
+.composer-footer{gap:10px}
+.composer-tools{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.tool-chip{display:flex;align-items:center;gap:7px;max-width:100%;padding:6px 10px;border:1px solid #f1c9bb26;border-radius:8px;font-size:13px;color:#e3d2d4;background:#140e1870;white-space:nowrap}
+.tool-chip:hover{border-color:#ffd0ad80}
+.tool-chip>span:first-child{color:var(--copper)}
+#model-label,#persona-chip-name{display:inline-block;max-width:190px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+#stop{white-space:nowrap;padding:8px 12px;color:#ffd1b7;border-color:#ffb89566}
+
+/* Persona picker on the welcome screen */
+.persona-strip-wrap{margin:22px auto 4px;max-width:810px}
+.strip-label{font-size:12px;letter-spacing:1.2px;color:#f2c3b3;margin:0 0 11px}
+.persona-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.persona-pill{display:flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #f1c9bb30;border-radius:30px;font-size:14px;color:#e9dcdb;background:#140e18a3;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-shadow:none}
+.persona-pill:hover{border-color:#ffd0ad80}
+.persona-pill.selected{border-color:#ffb895;background:#53232880;color:#fff4ef}
+.persona-pill.create{color:var(--copper);border-style:dashed}
+.avatar{display:inline-grid;place-items:center;font-size:16px;line-height:1}
+.avatar.large{width:40px;height:40px;flex-shrink:0;font-size:21px;border-radius:12px;border:1px solid #f1c9bb30;background:#ffb89514}
+
+/* Gallery dialog */
+#personas{width:min(820px,calc(100% - 28px))}
+.persona-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px;margin:18px 0}
+.persona-card{display:flex;flex-direction:column;padding:15px;border:1px solid #f1c9bb26;border-radius:14px;background:#0c0a1270}
+.persona-card.selected{border-color:#ffb89599;background:#3a1b2040}
+.persona-card-head{display:flex;align-items:center;gap:11px}
+.persona-card h3{flex:1;min-width:0;margin:0;font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.in-use{font-size:10px;letter-spacing:1px;color:#241d1c;background:#f1ba96;border-radius:4px;padding:3px 6px}
+.persona-card>p{margin:12px 0 0;font-size:13px;line-height:1.6;color:#c9bcc4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.persona-card>.persona-meta{font-size:12px;color:#9c93a3;margin-top:9px}
+.persona-actions{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:auto;padding-top:13px;align-items:center}
+.persona-actions .secondary{color:#ffd9c4}
+.persona-actions .text-button{padding:8px 6px;color:#c9bcc4}
+.persona-actions .danger{color:#ffb0a2}
+.avatar-picker{display:flex;flex-wrap:wrap;gap:6px}
+.avatar-picker button{width:42px;height:42px;font-size:20px;border:1px solid #c5d5ee30;border-radius:10px;background:#060b1699}
+.avatar-picker button.selected{border-color:#ffb895;background:#53232880}
+input[type=range]{padding:0;border:0;background:none;accent-color:#f1ba96;height:28px}
+.range-ends{display:flex;justify-content:space-between;font-size:12px;color:#9c93a3}
+.form-actions{display:flex;gap:10px;align-items:stretch;margin-top:22px}
+.form-actions .secondary{white-space:nowrap;padding:0 16px;font-size:14px}
+dialog strong{color:#ffd9c4;font-weight:500}
+
+/* Messages */
+.message-content.md{white-space:normal}
+.message-content.md>:first-child{margin-top:0}.message-content.md>:last-child{margin-bottom:0}
+.message-content.md p{margin:0 0 12px}
+.message-content.md h3,.message-content.md h4{margin:18px 0 8px;font-weight:600;color:#fff4ef}
+.message-content.md h3{font-size:18px}.message-content.md h4{font-size:16px}
+.message-content.md ul,.message-content.md ol{margin:0 0 12px;padding-left:24px}
+.message-content.md li{margin:4px 0}
+.message-content.md code{font:13px/1.6 Consolas,"Cascadia Mono",monospace;background:#ffffff14;border-radius:5px;padding:2px 5px}
+.message-content.md pre{margin:0 0 12px;padding:13px 15px;overflow:auto;border:1px solid #f1c9bb26;border-radius:10px;background:#07060bcc}
+.message-content.md pre code{background:none;padding:0;white-space:pre}
+.message-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:10px}
+.message-action{font-size:12px;color:#b9aab4;padding:4px 0}
+.message-action:hover{color:#ffd1b7;background:none}
+.message.user .message-actions{justify-content:flex-end;margin-top:6px}
+.cut-note{font-size:12px;color:#f2c3b3}
+.thinking-dots{display:flex;gap:6px;padding:8px 0}
+.thinking-dots i{width:7px;height:7px;border-radius:50%;background:#ffb895;animation:thinking 1.2s ease-in-out infinite}
+.thinking-dots i:nth-child(2){animation-delay:.15s}.thinking-dots i:nth-child(3){animation-delay:.3s}
+@keyframes thinking{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+/* Manual and download links */
+.manual-link{border-color:#ffb89588;background:#ffb8950f}
+.manual-button{display:block;margin-top:16px;padding:13px 16px;border:1px solid #ffb89566;border-radius:9px;color:#ffd1b7;font-size:14px;text-align:center;text-decoration:none}
+.manual-button:hover{background:#ffb89514}
+.mobile-links{display:none}
+.guide-tabs{flex-wrap:wrap}
+.hash{font:12px/1.6 Consolas,"Cascadia Mono",monospace;overflow-wrap:anywhere;color:#c9bcc4}
+.download-page .secondary{display:inline-block;text-decoration:none;font-size:14px;padding:12px 16px;color:#ffd9c4}
+
+@media(max-width:800px){
+  .mobile-links{display:flex;justify-content:center;gap:22px;margin:14px 0 4px;font-size:14px}
+  .mobile-links a{color:#efb18a;text-decoration:none}
+  #model-label,#persona-chip-name{max-width:120px}
+  .persona-strip-wrap{margin-top:16px}
+  .form-actions{flex-direction:column-reverse}
+  .form-actions .secondary{padding:12px}
+}
+@media(max-width:480px){
+  .tool-chip{padding:6px 8px;font-size:12px}
+  #tuning-open span:last-child{display:none}
+}

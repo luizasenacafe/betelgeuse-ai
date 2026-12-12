@@ -1,5 +1,15 @@
 # Changelog
 
+## GitHub Pages and web 0.5 — 2026-12-12
+
+- Moved the website to GitHub Pages (`web/` deployed by a workflow) and renamed the repository to `betelgeuse-ai`.
+- Added the persona gallery (**Minhas IAs**): named AIs with avatar, instructions, creativity, response length and preferred model, saved in the browser, with JSON export/import.
+- Added answer controls: regenerate, edit a previous message, per-conversation tuning, and a real stop.
+- Gateway: `DELETE /v1/aurora/jobs/{id}` cancels a job and the upstream request; output limit raised to 8192 tokens; clearer error when a reasoning model exhausts its budget; GitHub Pages origin allowed by default.
+- Rendered answers with a safe Markdown subset.
+- Added a Portuguese user manual as a downloadable PDF.
+- Replaced the split in-repo installer with a direct GitHub Releases link.
+
 ## Repository refresh — 2026-11-11
 
 - Added current web client, animated red-star artwork, desktop-download assets, and installer definition.

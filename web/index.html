@@ -1,10 +1,166 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b16"><title>Betelgeuse — Seu universo de IA</title><meta name="description" content="Converse com modelos de IA no seu computador ou na infraestrutura privada da Betelgeuse. Você escolhe onde suas ideias são processadas."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23080b16'/%3E%3Cpath d='M32 7L38 26L57 32L38 38L32 57L26 38L7 32L26 26Z' fill='%23f4aa7e'/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stellar.css"><script defer src="app.js"></script></head>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16">
+<title>Betelgeuse — Seu universo de IA</title>
+<meta name="description" content="Converse com modelos de IA que rodam no seu computador ou no servidor de alguém em quem você confia. Crie IAs com a personalidade que quiser.">
+<meta property="og:title" content="Betelgeuse — Seu universo de IA">
+<meta property="og:description" content="IA local e personalizada: seus modelos, sua infraestrutura, suas regras.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23080b16'/%3E%3Cpath d='M32 7L38 26L57 32L38 38L32 57L26 38L7 32L26 26Z' fill='%23f4aa7e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="stellar.css">
+<link rel="stylesheet" href="features.css">
+<script defer src="app.js"></script>
+</head>
 <body>
 <div class="cosmos" aria-hidden="true"><img class="supergiant" src="assets/betelgeuse-red-supergiant.png" alt="" fetchpriority="high"><div class="stellar-haze haze-one"></div><div class="stellar-haze haze-two"></div><div class="cosmic-shade"></div><canvas id="stars"></canvas><div class="grain"></div></div>
+
 <div class="app">
-<aside class="sidebar"><a class="brand" href="#" aria-label="Betelgeuse, início"><span class="brand-star">✦</span><span>betelgeuse<small>SEU UNIVERSO DE IA</small></span></a><button class="new-chat" id="new-chat"><span>＋</span> Nova conversa <kbd>↗</kbd></button><div class="nav-label">EXPLORAR</div><nav><button class="nav active" id="chat-nav"><span>◉</span> Espaço de conversa</button><button class="nav" id="connect-nav"><span>⌘</span> Conexão & modelo</button><button class="nav" id="guide-nav"><span>◇</span> Guia de bordo <span class="tiny">NOVO</span></button></nav><div class="history-section"><div class="nav-label">NESTA SESSÃO</div><button class="history-item" id="current-chat">Uma nova descoberta</button><p class="session-note">Conversas ficam nesta aba.<br>Ao recarregar, você recomeça.</p></div><div class="sidebar-bottom"><a class="download-desktop" href="desktop.html">↓ Baixe Betelgeuse para desktop <small>Instalador para Windows</small></a><div class="privacy-card"><span class="privacy-symbol">⌁</span><strong>Suas ideias têm um lugar.</strong><p>Você escolhe onde a IA pensa.</p><button id="privacy-link">Entenda a privacidade <span>↗</span></button></div><button id="motion-toggle" class="motion">◌ <span>Pausar movimento</span></button><div class="maker"><span class="maker-avatar">L</span><div>Criado por L.<small>Feito de código & curiosidade</small></div></div></div></aside>
-<main><header class="topbar"><span class="breadcrumb">SEU ESPAÇO <span>/</span> CONVERSA</span><button id="connection-badge" class="connection-badge"><span class="status-dot"></span><span id="connection-label">Escolher conexão</span><span>⌄</span></button></header><section class="workspace"><div id="welcome" class="welcome"><div class="orbital-mark" aria-hidden="true"><span>✦</span><i></i><b></b></div><p class="eyebrow">UM UNIVERSO DE POSSIBILIDADES. DO SEU JEITO.</p><h1>Grandes ideias.<br><em>Seu próprio universo.</em></h1><p class="intro">Uma conversa pode ser o começo de tudo.<br>Escolha onde sua IA roda e explore o que vem depois.</p><div class="modes" aria-label="Onde executar a inteligência artificial"><button class="mode-card" data-mode="local"><span class="mode-icon">⌘</span><div><span class="mode-caption">NO SEU COMPUTADOR <small>EXPERIMENTAL</small></span><h2>Seu PC. Suas regras.</h2><p>Conecte ao LM Studio e processe <br>as mensagens no seu computador.</p><span class="mode-action">Configurar IA local <b>↗</b></span></div></button><button class="mode-card remote" data-mode="remote"><span class="mode-icon">✧</span><div><span class="mode-caption">SERVIDOR DA BETELGEUSE</span><h2>Entre e comece a explorar.</h2><p>Use a IA na infraestrutura privada da Betelgeuse. <br>Você só precisa da chave de acesso.</p><span class="mode-action">Conectar ao servidor <b>↗</b></span></div></button></div><p class="orbit-caption"><span>✦</span> INSPIRADA EM UMA ESTRELA. CRIADA PARA SUAS IDEIAS.</p></div><div id="messages" class="messages" aria-live="polite" aria-label="Conversa" hidden></div><div class="composer-area"><div class="suggestions"><button data-prompt="Me ajude a desenvolver uma ideia. Comece perguntando o que eu tenho em mente.">✧ Desenvolver uma ideia</button><button data-prompt="Explique um assunto de forma simples. Pergunte sobre o que quero aprender.">⌁ Aprender algo novo</button><button data-prompt="Me ajude a revisar um texto. Peça o texto e pergunte meu objetivo.">◇ Dar forma a um texto</button></div><form id="chat-form" class="composer"><label class="sr-only" for="prompt">Sua mensagem</label><textarea id="prompt" placeholder="O que vamos explorar hoje?" rows="2" maxlength="8000"></textarea><div class="composer-footer"><button type="button" id="model-shortcut"><span>✦</span> <span id="model-label">Conecte seu modelo</span> ⌄</button><button id="send" type="submit" aria-label="Enviar mensagem">↑</button><button id="stop" type="button" hidden>Parar espera</button></div></form><p id="notice" role="status" class="notice">Escolha uma conexão para começar. Nenhuma mensagem é enviada antes disso.</p><a class="mobile-download" href="desktop.html">↓ Baixe Betelgeuse para desktop</a><p class="disclaimer">A IA pode cometer erros. Confira informações importantes. <span>BETELGEUSE A.I. / WEB</span></p></div></section></main></div>
-<dialog id="settings"><div class="dialog-head"><div><p class="eyebrow">CENTRAL DE CONEXÃO</p><h2>Onde a sua IA vai pensar?</h2></div><button class="close" aria-label="Fechar">×</button></div><div class="mode-tabs"><button data-mode="local">Meu computador <small>Experimental</small></button><button data-mode="remote">Servidor da Betelgeuse</button></div><p id="mode-description" class="dialog-copy"></p><form id="settings-form"><label for="server">Endereço do servidor</label><input id="server" type="url" required placeholder="https://seu-servidor/v1"><label for="token">Chave de acesso <span>Somente nesta aba</span></label><input id="token" type="password" autocomplete="off" placeholder="Cole a chave recebida"><div class="connection-actions"><button id="test" type="button" class="secondary">Testar conexão & buscar modelos</button><button type="button" id="settings-guide" class="text-button">Ver tutorial ↗</button></div><p id="test-status" role="status"></p><label for="model">Modelo de conversa</label><select id="model" required><option value="">Teste a conexão primeiro</option></select><label for="persona">Como a IA deve conversar?</label><textarea id="persona" rows="2" maxlength="3000" placeholder="Ex.: use português, seja objetiva e explique com exemplos."></textarea><p class="small-copy">Trocar a conexão inicia uma conversa vazia, para não enviar o histórico anterior a outro servidor.</p><button class="primary" type="submit">Usar esta conexão <span>↗</span></button></form></dialog>
-<dialog id="guide"><div class="dialog-head"><div><p class="eyebrow">GUIA DE BORDO</p><h2>Seu primeiro voo, sem complicação.</h2></div><button class="close" aria-label="Fechar">×</button></div><div class="guide-tabs"><button data-guide="local">No meu computador</button><button data-guide="remote">Servidor da Betelgeuse</button><button data-guide="privacy">Privacidade</button></div><div id="guide-content"></div></dialog>
-</body></html>
+<aside class="sidebar">
+  <a class="brand" href="#" aria-label="Betelgeuse, início"><span class="brand-star">✦</span><span>betelgeuse<small>SEU UNIVERSO DE IA</small></span></a>
+  <button class="new-chat" id="new-chat"><span>＋</span> Nova conversa <kbd>↗</kbd></button>
+  <div class="nav-label">EXPLORAR</div>
+  <nav>
+    <button class="nav active" id="chat-nav"><span>◉</span> Espaço de conversa</button>
+    <button class="nav" id="personas-nav"><span>✧</span> Minhas IAs <span class="tiny" id="persona-count"></span></button>
+    <button class="nav" id="connect-nav"><span>⌘</span> Conexão & modelo</button>
+    <button class="nav" id="guide-nav"><span>◇</span> Guia de bordo</button>
+  </nav>
+  <div class="history-section">
+    <div class="nav-label">NESTA SESSÃO</div>
+    <button class="history-item" id="current-chat">Uma nova descoberta</button>
+    <p class="session-note">Conversas ficam nesta aba.<br>Suas IAs ficam salvas neste navegador.</p>
+  </div>
+  <div class="sidebar-bottom">
+    <a class="download-desktop manual-link" href="downloads/Manual-Betelgeuse.pdf" download>↓ Manual em PDF <small>Tutorial completo de uso</small></a>
+    <a class="download-desktop" href="desktop.html">↓ Betelgeuse para desktop <small>Instalador para Windows</small></a>
+    <div class="privacy-card"><span class="privacy-symbol">⌁</span><strong>Suas ideias têm um lugar.</strong><p>Você escolhe onde a IA pensa.</p><button id="privacy-link">Entenda a privacidade <span>↗</span></button></div>
+    <button id="motion-toggle" class="motion">◌ <span>Pausar movimento</span></button>
+    <div class="maker"><span class="maker-avatar">L</span><div>Criado por L.<small>Feito de código & curiosidade</small></div></div>
+  </div>
+</aside>
+
+<main>
+  <header class="topbar">
+    <span class="breadcrumb">SEU ESPAÇO <span>/</span> CONVERSA</span>
+    <button id="connection-badge" class="connection-badge"><span class="status-dot"></span><span id="connection-label">Escolher conexão</span><span>⌄</span></button>
+  </header>
+  <section class="workspace">
+    <div id="welcome" class="welcome">
+      <div class="orbital-mark" aria-hidden="true"><span>✦</span><i></i><b></b></div>
+      <p class="eyebrow">UM UNIVERSO DE POSSIBILIDADES. DO SEU JEITO.</p>
+      <h1>Grandes ideias.<br><em>Seu próprio universo.</em></h1>
+      <p class="intro">Escolha onde sua IA roda, dê a ela a personalidade que quiser<br>e explore o que vem depois.</p>
+      <div class="modes" aria-label="Onde executar a inteligência artificial">
+        <button class="mode-card" data-mode="local"><span class="mode-icon">⌘</span><div><span class="mode-caption">NO SEU COMPUTADOR <small>EXPERIMENTAL</small></span><h2>Seu PC. Suas regras.</h2><p>Conecte ao LM Studio e processe as mensagens no seu computador.</p><span class="mode-action">Configurar IA local <b>↗</b></span></div></button>
+        <button class="mode-card remote" data-mode="remote"><span class="mode-icon">✧</span><div><span class="mode-caption">SERVIDOR BETELGEUSE</span><h2>Recebeu um convite?</h2><p>Use a IA de quem compartilhou um servidor com você. Basta o endereço e a sua chave.</p><span class="mode-action">Conectar ao servidor <b>↗</b></span></div></button>
+      </div>
+      <div class="persona-strip-wrap">
+        <p class="strip-label">QUEM VAI CONVERSAR COM VOCÊ?</p>
+        <div id="persona-strip" class="persona-strip" aria-label="Escolher IA"></div>
+      </div>
+    </div>
+
+    <div id="messages" class="messages" aria-live="polite" aria-label="Conversa" hidden></div>
+
+    <div class="composer-area">
+      <div class="suggestions">
+        <button data-prompt="Me ajude a desenvolver uma ideia. Comece perguntando o que eu tenho em mente.">✧ Desenvolver uma ideia</button>
+        <button data-prompt="Explique um assunto de forma simples. Pergunte sobre o que quero aprender.">⌁ Aprender algo novo</button>
+        <button data-prompt="Me ajude a revisar um texto. Peça o texto e pergunte meu objetivo.">◇ Dar forma a um texto</button>
+      </div>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="prompt">Sua mensagem</label>
+        <textarea id="prompt" placeholder="O que vamos explorar hoje?" rows="2" maxlength="8000"></textarea>
+        <div class="composer-footer">
+          <div class="composer-tools">
+            <button type="button" class="tool-chip" id="persona-chip" title="Trocar de IA"><span id="persona-chip-avatar">✦</span> <span id="persona-chip-name">Betelgeuse</span> ⌄</button>
+            <button type="button" class="tool-chip" id="model-shortcut" title="Conexão e modelo"><span>⌘</span> <span id="model-label">Conecte seu modelo</span></button>
+            <button type="button" class="tool-chip" id="tuning-open" title="Ajustes da resposta"><span>◐</span> <span>Ajustes</span></button>
+          </div>
+          <button id="send" type="submit" aria-label="Enviar mensagem">↑</button>
+          <button id="stop" type="button" hidden>■ Parar</button>
+        </div>
+      </form>
+      <p id="notice" role="status" class="notice">Escolha uma conexão para começar. Nenhuma mensagem é enviada antes disso.</p>
+      <p class="mobile-links"><a href="downloads/Manual-Betelgeuse.pdf" download>↓ Manual em PDF</a><a href="desktop.html">↓ Versão para desktop</a></p>
+      <p class="disclaimer">A IA pode cometer erros. Confira informações importantes. <span>BETELGEUSE A.I. / WEB</span></p>
+    </div>
+  </section>
+</main>
+</div>
+
+<dialog id="settings">
+  <div class="dialog-head"><div><p class="eyebrow">CENTRAL DE CONEXÃO</p><h2>Onde a sua IA vai pensar?</h2></div><button class="close" aria-label="Fechar">×</button></div>
+  <div class="mode-tabs"><button data-mode="local">Meu computador <small>Experimental</small></button><button data-mode="remote">Servidor Betelgeuse</button></div>
+  <p id="mode-description" class="dialog-copy"></p>
+  <form id="settings-form">
+    <label for="server">Endereço do servidor</label>
+    <input id="server" type="url" required placeholder="https://seu-servidor/v1">
+    <label for="token">Chave de acesso <span>Somente nesta aba</span></label>
+    <input id="token" type="password" autocomplete="off" placeholder="Cole a chave recebida">
+    <div class="connection-actions"><button id="test" type="button" class="secondary">Testar conexão & buscar modelos</button><button type="button" id="settings-guide" class="text-button">Ver tutorial ↗</button></div>
+    <p id="test-status" role="status"></p>
+    <label for="model">Modelo de conversa</label>
+    <select id="model" required><option value="">Teste a conexão primeiro</option></select>
+    <p class="small-copy">Trocar a conexão inicia uma conversa vazia, para não enviar o histórico anterior a outro servidor. O jeito de responder você define em <strong>Minhas IAs</strong>.</p>
+    <button class="primary" type="submit">Usar esta conexão <span>↗</span></button>
+  </form>
+</dialog>
+
+<dialog id="personas">
+  <div class="dialog-head"><div><p class="eyebrow">MINHAS IAS</p><h2 id="personas-title">Cada conversa, uma personalidade.</h2></div><button class="close" aria-label="Fechar">×</button></div>
+  <div id="persona-list-view">
+    <p class="dialog-copy">Crie IAs com nome, jeito de falar e ajustes próprios. Elas ficam salvas neste navegador e funcionam com qualquer modelo conectado.</p>
+    <div id="persona-grid" class="persona-grid"></div>
+    <div class="connection-actions">
+      <button type="button" id="persona-new" class="secondary">＋ Criar nova IA</button>
+      <button type="button" id="persona-export" class="text-button">Exportar ↓</button>
+      <button type="button" id="persona-import" class="text-button">Importar ↑</button>
+      <input type="file" id="persona-file" accept="application/json,.json" hidden>
+    </div>
+    <p id="persona-status" role="status" class="small-copy"></p>
+  </div>
+  <form id="persona-form" hidden>
+    <label for="persona-name">Nome</label>
+    <input id="persona-name" type="text" required maxlength="40" placeholder="Ex.: Professora de história">
+    <label>Avatar</label>
+    <div id="persona-avatars" class="avatar-picker" role="radiogroup" aria-label="Avatar"></div>
+    <label for="persona-instructions">Como esta IA deve conversar? <span id="persona-chars"></span></label>
+    <textarea id="persona-instructions" rows="6" maxlength="3000" required placeholder="Ex.: Você é uma professora de história bem-humorada. Explique com exemplos, use português e faça uma pergunta ao final."></textarea>
+    <label for="persona-temperature">Criatividade <span id="persona-temperature-value"></span></label>
+    <input id="persona-temperature" type="range" min="0" max="1.5" step="0.1">
+    <div class="range-ends"><span>Precisa</span><span>Criativa</span></div>
+    <label for="persona-tokens">Tamanho máximo da resposta <span id="persona-tokens-value"></span></label>
+    <input id="persona-tokens" type="range" min="256" max="8192" step="128">
+    <div class="range-ends"><span>Curta</span><span>Longa</span></div>
+    <label for="persona-model">Modelo preferido</label>
+    <select id="persona-model"></select>
+    <p class="small-copy">Instruções orientam o modelo, mas não o treinam: modelos pequenos podem seguir menos à risca.</p>
+    <div class="form-actions"><button type="button" id="persona-cancel" class="secondary">Voltar</button><button class="primary" type="submit">Salvar IA <span>↗</span></button></div>
+  </form>
+</dialog>
+
+<dialog id="tuning">
+  <div class="dialog-head"><div><p class="eyebrow">AJUSTES DESTA CONVERSA</p><h2>Como deve ser a resposta?</h2></div><button class="close" aria-label="Fechar">×</button></div>
+  <label for="tuning-temperature">Criatividade <span id="tuning-temperature-value"></span></label>
+  <input id="tuning-temperature" type="range" min="0" max="1.5" step="0.1">
+  <div class="range-ends"><span>Precisa</span><span>Criativa</span></div>
+  <label for="tuning-tokens">Tamanho máximo da resposta <span id="tuning-tokens-value"></span></label>
+  <input id="tuning-tokens" type="range" min="256" max="8192" step="128">
+  <div class="range-ends"><span>Curta</span><span>Longa</span></div>
+  <p class="small-copy" id="tuning-note">Modelos que “pensam” antes de responder usam parte desse limite com o raciocínio. Se a resposta vier vazia ou cortada, aumente o tamanho.</p>
+  <div class="form-actions"><button type="button" id="tuning-reset" class="secondary">Voltar ao padrão da IA</button><button type="button" id="tuning-done" class="primary">Pronto <span>↗</span></button></div>
+</dialog>
+
+<dialog id="guide">
+  <div class="dialog-head"><div><p class="eyebrow">GUIA DE BORDO</p><h2>Seu primeiro voo, sem complicação.</h2></div><button class="close" aria-label="Fechar">×</button></div>
+  <div class="guide-tabs"><button data-guide="local">No meu computador</button><button data-guide="remote">Servidor</button><button data-guide="personas">Minhas IAs</button><button data-guide="privacy">Privacidade</button></div>
+  <div id="guide-content"></div>
+  <a class="manual-button" href="downloads/Manual-Betelgeuse.pdf" download>↓ Baixar o manual completo em PDF</a>
+</dialog>
+</body>
+</html>

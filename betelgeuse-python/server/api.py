@@ -16,6 +16,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, ConfigDict, model_validator
 from storage import Keys, read_config
 
+# Reasoning models spend part of this budget thinking before they answer.
+MAX_TOKENS=8192
+
 class Message(BaseModel):
     model_config=ConfigDict(extra='forbid')
     role: Literal['system','user','assistant']
@@ -26,7 +29,7 @@ class Chat(BaseModel):
     model: str=Field(min_length=1,max_length=300)
     messages: list[Message]=Field(min_length=1,max_length=42)
     temperature: float=Field(default=.7,ge=0,le=2)
-    max_tokens: int=Field(default=1200,ge=1,le=2048)
+    max_tokens: int=Field(default=1200,ge=1,le=MAX_TOKENS)
     stream: Literal[False]=False
     @model_validator(mode='after')
     def limit_context(self):
@@ -35,7 +38,7 @@ class Chat(BaseModel):
 
 def create_app(config=None, keys=None, transport=None):
     config=config or read_config(); keys=keys or Keys()
-    jobs={}; rates={}; tasks=set(); semaphore=asyncio.Semaphore(config.get('concurrency',1))
+    jobs={}; rates={}; tasks=set(); running={}; semaphore=asyncio.Semaphore(config.get('concurrency',1))
 
     @asynccontextmanager
     async def lifespan(app):
@@ -56,10 +59,11 @@ def create_app(config=None, keys=None, transport=None):
     # Allow only the Betelgeuse web app and its local preview. Tokens remain mandatory.
     app.add_middleware(CORSMiddleware,
         allow_origins=config.get('web_origins', [
+            'https://luizasenacafe.github.io',
             'https://betelgeuse-ai.luiizan12.chatgpt.site',
             'https://betelgeuse-ai-luiza.luiizan12.chatgpt.site',
             'http://127.0.0.1:8766', 'http://localhost:8766']),
-        allow_credentials=False, allow_methods=['GET', 'POST'],
+        allow_credentials=False, allow_methods=['GET', 'POST', 'DELETE'],
         allow_headers=['Authorization', 'Content-Type'], max_age=600)
 
     async def auth(request:Request):
@@ -120,11 +124,16 @@ def create_app(config=None, keys=None, transport=None):
         if config.get('model') and payload.model!=config['model']: raise HTTPException(400,'Este modelo não está habilitado pelo dono do servidor.')
         if payload.model not in [m['id'] for m in (await available())['data']]: raise HTTPException(400,'Selecione um modelo de conversa disponível no servidor.')
         data=await upstream('POST','chat/completions',payload.model_dump())
-        try: content=data['choices'][0]['message']['content']
+        try: choice=data['choices'][0]; message=choice['message']; content=message['content']
         except (KeyError,IndexError,TypeError): raise HTTPException(502,'Resposta de conversa inválida.')
-        if not isinstance(content,str) or not content.strip(): raise HTTPException(502,'O modelo retornou uma resposta vazia.')
+        if not isinstance(content,str) or not content.strip():
+            # Reasoning models can exhaust the output budget before writing the answer.
+            if isinstance(message.get('reasoning_content'),str) and message['reasoning_content'].strip():
+                raise HTTPException(502,'O modelo usou todo o limite “pensando” e não chegou à resposta. Aumente o tamanho da resposta e tente de novo.')
+            raise HTTPException(502,'O modelo retornou uma resposta vazia.')
+        finish='length' if choice.get('finish_reason')=='length' else 'stop'
         # Return only the contract the client needs; do not relay arbitrary upstream fields.
-        return {'id':'aurora-'+secrets.token_hex(8),'object':'chat.completion','model':payload.model,'choices':[{'index':0,'message':{'role':'assistant','content':content},'finish_reason':'stop'}]}
+        return {'id':'aurora-'+secrets.token_hex(8),'object':'chat.completion','model':payload.model,'choices':[{'index':0,'message':{'role':'assistant','content':content},'finish_reason':finish}]}
 
     def prune():
         now=time.monotonic()
@@ -159,7 +168,7 @@ def create_app(config=None, keys=None, transport=None):
     async def health(): return {'status':'ok','service':'aurora-api'}
 
     @app.get('/v1/aurora/info')
-    async def info(kid=Depends(auth)): return {'protocol':'aurora-jobs-v1','poll_seconds':2}
+    async def info(kid=Depends(auth)): return {'protocol':'aurora-jobs-v1','poll_seconds':2,'cancel':True,'max_tokens':MAX_TOKENS}
 
     @app.get('/v1/models')
     async def models(kid=Depends(auth)):
@@ -169,7 +178,8 @@ def create_app(config=None, keys=None, transport=None):
     async def submit(payload:Chat,kid=Depends(auth)):
         rate(kid); admit(kid)
         jid=secrets.token_urlsafe(24); jobs[jid]={'owner':kid,'state':'queued','updated':time.monotonic()}
-        task=asyncio.create_task(run_job(jid,payload)); tasks.add(task); task.add_done_callback(tasks.discard)
+        task=asyncio.create_task(run_job(jid,payload)); tasks.add(task); running[jid]=task
+        task.add_done_callback(tasks.discard); task.add_done_callback(lambda _:running.pop(jid,None))
         return {'id':jid,'state':'queued'}
 
     @app.get('/v1/aurora/jobs/{jid}')
@@ -177,6 +187,18 @@ def create_app(config=None, keys=None, transport=None):
         prune(); job=jobs.get(jid)
         if not job or job['owner']!=kid: raise HTTPException(404,'Resposta não encontrada. O servidor pode ter reiniciado; tente novamente.')
         return {k:v for k,v in job.items() if k not in ('owner','updated')}
+
+    @app.delete('/v1/aurora/jobs/{jid}')
+    async def cancel(jid:str,kid=Depends(auth)):
+        job=jobs.get(jid)
+        if not job or job['owner']!=kid: raise HTTPException(404,'Resposta não encontrada. O servidor pode ter reiniciado; tente novamente.')
+        # Cancelling the task closes the upstream request, so LM Studio stops generating.
+        task=running.pop(jid,None)
+        if task and not task.done():
+            task.cancel()
+            await asyncio.gather(task,return_exceptions=True)
+        jobs.pop(jid,None)
+        return {'id':jid,'state':'cancelled'}
 
     @app.post('/v1/chat/completions')
     async def chat(payload:Chat,kid=Depends(auth)):

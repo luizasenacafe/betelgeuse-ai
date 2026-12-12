@@ -18,7 +18,9 @@ Open `http://127.0.0.1:8766`, rather than opening the HTML file directly.
 
 **Local mode (experimental):** Run LM Studio on the browser's computer, enable its CORS support, configure authentication, and keep LAN serving disabled for same-computer use. Choose **Seu PC. Suas regras.**, enter the loopback endpoint and required key, test, select a model, and confirm. Browser local-network permissions and HTTPS-to-local restrictions vary. If blocked, use the desktop client; there is no automatic fallback to remote inference.
 
-**Remote mode:** Obtain the current HTTPS endpoint and individual key from the operator. Choose **Servidor da Betelgeuse**, paste the endpoint ending in `/v1` and the key, test, select a model, and confirm. The gateway must allow the website's exact origin. Reloading the page clears its connection and conversation.
+**Remote mode:** Obtain the current HTTPS endpoint and individual key from the operator. Choose **Recebeu um convite?** (Servidor Betelgeuse), paste the endpoint ending in `/v1` and the key, test, select a model, and confirm. The gateway must allow the website's exact origin. Reloading the page clears its connection and conversation; the persona gallery (**Minhas IAs**) stays in the browser's local storage.
+
+A Portuguese end-user manual is published with the site as `downloads/Manual-Betelgeuse.pdf`. Its source is `web/manual.html`; regenerate the PDF by printing that page to PDF (for example with a Chromium browser's `--headless --print-to-pdf`).
 
 ## Desktop from source
 
@@ -73,9 +75,9 @@ Install Inno Setup and compile `packaging/Betelgeuse.iss` using `ISCC.exe`. It r
 
 ## Web hosting
 
-Publish the contents of `web/`, including assets and downloads. The bundled installer is split into parts for the host's per-file limits; `download.js` verifies and combines them. Those parts are included for a complete static snapshot.
+The site is deployed to GitHub Pages by `.github/workflows/pages.yml`, which publishes `web/` on every push to `main` that touches it. The desktop download page links the installer in GitHub Releases, so no binaries live in the site.
 
-The website URL and inference endpoint are independent. After changing the website domain, update the gateway's `web_origins`. A website URL is not an API endpoint.
+The website URL and inference endpoint are independent. The built-in allowlist includes `https://luizasenacafe.github.io`. After changing the website domain, or if your `config.json` sets `web_origins` explicitly, add the new origin and restart the gateway. A website URL is not an API endpoint.
 
 ## Troubleshooting
 
@@ -88,3 +90,5 @@ The website URL and inference endpoint are independent. After changing the websi
 | Old HTTPS link stops working | Current tunnel address after restart |
 | Local browser connection blocked | CORS and local-network permissions |
 | Chat disappears on refresh | Expected tab-only browser history |
+| Empty answer from a reasoning model | Raise the response length in **Ajustes**; thinking consumes the token budget |
+| Stop only "stops waiting" | Gateway predates job cancellation; update `api.py` and restart |

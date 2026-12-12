@@ -17,7 +17,7 @@ The gateway does not intentionally log prompt bodies, response bodies, or tokens
 - Gateway keys are random bearer credentials; possession grants their access.
 - The server stores SHA-256 verifiers and administrative labels, not raw issued keys.
 - Revoke keys through the local panel; never share screenshots containing them.
-- Browser keys remain in tab memory. Desktop tokens are session-only; desktop history and profiles persist locally.
+- Browser keys and conversations remain in tab memory. The persona gallery (names, instructions, settings) is saved in the browser's `localStorage` and can be exported or deleted by the user; do not put secrets in persona instructions. Desktop tokens are session-only; desktop history and profiles persist locally.
 - Desktop profiles are not secure accounts. The app does not encrypt local databases.
 - Web model output is rendered as text. The app does not offer autonomous tool execution.
 

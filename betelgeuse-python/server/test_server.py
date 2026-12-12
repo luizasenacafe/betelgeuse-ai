@@ -19,7 +19,8 @@ class ServerTests(unittest.TestCase):
             if self.mode=='offline': raise httpx.ConnectError('offline')
             if request.url.path.endswith('models'): return httpx.Response(200,json={'data':[{'id':'chat-model'},{'id':'text-embedding-nomic-embed-text-v1.5'}]})
             import json
-            self.received.append(json.loads(request.content)); await asyncio.sleep(.15)
+            self.received.append(json.loads(request.content)); await asyncio.sleep(5 if self.mode=='slow' else .15)
+            if self.mode=='reasoning': return httpx.Response(200,json={'choices':[{'message':{'content':'','reasoning_content':'Pensando...'},'finish_reason':'length'}]})
             return httpx.Response(200,json={'choices':[{'message':{'content':'Olá, Ana!'}}]})
         config={'upstream':'http://127.0.0.1:1234/v1','concurrency':1,'max_pending':2,'timeout':2}
         self.app=create_app(config,self.keys,httpx.MockTransport(handler)); self.client=TestClient(self.app); self.client.__enter__()
@@ -83,5 +84,27 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(response.status_code,400)
         for _ in range(29): self.client.get('/v1/models',headers=self.headers)
         self.assertEqual(self.client.get('/v1/models',headers=self.headers).status_code,429)
+    def test_cancel_stops_job_and_frees_the_queue(self):
+        self.mode='slow'
+        jid=self.client.post('/v1/aurora/jobs',json=self.payload,headers=self.headers).json()['id']
+        self.assertEqual(self.client.delete('/v1/aurora/jobs/'+jid,headers=self.other_headers).status_code,404)
+        started=time.monotonic()
+        response=self.client.delete('/v1/aurora/jobs/'+jid,headers=self.headers)
+        self.assertEqual(response.json(),{'id':jid,'state':'cancelled'})
+        self.assertLess(time.monotonic()-started,2)
+        self.assertEqual(self.client.get('/v1/aurora/jobs/'+jid,headers=self.headers).status_code,404)
+        self.mode='ok'
+        response=self.client.post('/v1/aurora/jobs',json=self.payload,headers=self.headers); self.assertEqual(response.status_code,202)
+        self.assertEqual(self.poll(response.json()['id'])['state'],'done')
+    def test_reasoning_budget_message_limits_and_pages_origin(self):
+        info=self.client.get('/v1/aurora/info',headers=self.headers).json()
+        self.assertTrue(info['cancel']); self.assertEqual(info['max_tokens'],8192)
+        self.assertEqual(self.client.post('/v1/aurora/jobs',json={**self.payload,'max_tokens':8193},headers=self.headers).status_code,422)
+        self.mode='reasoning'
+        response=self.client.post('/v1/aurora/jobs',json={**self.payload,'max_tokens':8192},headers=self.headers)
+        result=self.poll(response.json()['id']); self.assertEqual(result['state'],'error'); self.assertIn('pensando',result['error'])
+        headers={'Origin':'https://luizasenacafe.github.io','Access-Control-Request-Method':'DELETE','Access-Control-Request-Headers':'authorization'}
+        response=self.client.options('/v1/aurora/jobs/abc',headers=headers)
+        self.assertEqual(response.status_code,200); self.assertIn('DELETE',response.headers['access-control-allow-methods'])
 
 if __name__=='__main__': unittest.main()
