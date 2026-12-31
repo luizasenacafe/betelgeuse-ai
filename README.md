@@ -8,7 +8,7 @@ A privacy-focused AI chat application with a cinematic web interface, a native W
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![Status](https://img.shields.io/badge/status-working%20prototype-d76c48)
 
-[Explore the web app](https://luizasenacafe.github.io/betelgeuse-ai/) · [User manual (PDF, pt-BR)](https://luizasenacafe.github.io/betelgeuse-ai/downloads/Manual-Betelgeuse.pdf) · [Windows downloads](https://github.com/luizasenacafe/betelgeuse-ai/releases) · [Getting started](docs/GETTING_STARTED.md) · [Architecture](docs/ARCHITECTURE.md)
+[Explore the web app](https://luizasenacafe.github.io/betelgeuse-ai/) · [User guide (English PDF)](https://luizasenacafe.github.io/betelgeuse-ai/downloads/Manual-Betelgeuse-EN.pdf) · [Manual (PT-BR PDF)](https://luizasenacafe.github.io/betelgeuse-ai/downloads/Manual-Betelgeuse.pdf) · [Windows downloads](https://github.com/luizasenacafe/betelgeuse-ai/releases) · [Getting started](docs/GETTING_STARTED.md) · [Architecture](docs/ARCHITECTURE.md)
 
 ![Betelgeuse web interface with a red supergiant background and translucent chat panels](docs/images/web.png)
 
@@ -30,10 +30,16 @@ A privacy-focused AI chat application with a cinematic web interface, a native W
 | Gateway | FastAPI, HTTPX, asyncio | Authentication, validation, queue limits, job polling and cancellation |
 | Server control | Python / PySide6 | Local key management and Windows process supervision |
 | HTTPS | Cloudflare Tunnel | Temporary development URLs, separate from the website |
-| Distribution | PyInstaller + Inno Setup | Unsigned Windows x64 installer, version 0.4.0 |
+| Distribution | PyInstaller + Inno Setup | Unsigned Windows x64 installer, version 0.6.0 Preview |
 | Original prototype | React, TypeScript, Electron, Vite | Archived in `legacy/`; simulated chat |
 
-**Documentation is in English. The application UI is primarily Brazilian Portuguese.** Originally called Aurora A.I., the project retains compatibility names such as `aurora.py`, `/v1/aurora/jobs`, and `AURORA_*`.
+## Languages
+
+Choose **English** or **PT-BR** in the web header, the Windows sidebar or the server panel. The web app starts in the browser language and the desktop apps use the system locale. Portuguese locales use Brazilian Portuguese. Other locales default to English. Each interface remembers your choice separately.
+
+The built-in assistants follow the selected language. Chats, notes and custom instructions stay as written. Model responses depend on the model and instructions.
+
+Originally called Aurora A.I., the project retains compatibility names such as `aurora.py`, `/v1/aurora/jobs`, and `AURORA_*`.
 
 ## Quick start
 
@@ -45,7 +51,7 @@ python -m http.server 8766 --bind 127.0.0.1 --directory web
 
 Open `http://127.0.0.1:8766`. Choose a connection, enter its endpoint and required key, test, and select a chat model. Opening the interface alone does not start an AI model.
 
-For Windows desktop, server setup, and installer builds, follow [Getting started](docs/GETTING_STARTED.md). The complete static website, the PDF manual and its HTML source, and original star artwork are included in `web/`. Pushing to `main` deploys `web/` to GitHub Pages.
+For Windows desktop, server setup, and installer builds, follow [Getting started](docs/GETTING_STARTED.md). The complete static website, both PDF manuals and their HTML sources, and original star artwork are included in `web/`. Pushing to `main` deploys `web/` to GitHub Pages.
 
 ## How it works
 
@@ -67,7 +73,7 @@ The website hosts the interface, not the model. Remote inference requires the se
 - Per-key job ownership checks prevent one key from retrieving another key's response.
 - Random bearer keys are stored as SHA-256 verifiers rather than plaintext.
 - Explicit browser-origin allowlists, payload validation, model filtering, rate limits, and bounded concurrency protect the inference boundary.
-- The browser keeps conversations and keys in tab memory, with no analytics. Only the persona gallery is saved in `localStorage`; imported personas are validated and rendered as text.
+- The browser keeps conversations and keys in tab memory, with no analytics. The persona gallery and language preference are saved in `localStorage`; imported personas are validated and rendered as text.
 - The desktop stores profiles and history in local SQLite. Persona instructions are prompt context, not model fine-tuning.
 - The website links the installer from GitHub Releases and publishes its SHA-256 hash; no binaries are tracked in Git.
 

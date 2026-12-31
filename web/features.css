@@ -122,3 +122,24 @@ dialog strong{color:#ffd9c4;font-weight:500}
 /* Soft shade behind the headline so it reads on the bright photosphere. */
 .welcome{position:relative}
 .welcome::before{content:"";position:absolute;z-index:-1;left:50%;top:2vh;width:min(780px,96%);height:300px;transform:translateX(-50%);background:radial-gradient(ellipse at center,#0a0406b3,#0a040666 45%,transparent 72%);filter:blur(12px);pointer-events:none}
+
+/* The language picker remains available even with the sidebar collapsed. */
+#language {
+  width: auto;
+  margin: 0;
+  padding: 7px 9px;
+  color: #f9e6dc;
+  background: #1c171f;
+  border: 1px solid #ffffff38;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  color-scheme: dark;
+}
+.download-page #language { float: right; }
+@media (max-width: 650px) {
+  .topbar .breadcrumb, #motion-toggle span { display: none; }
+  .topbar { gap: 6px; padding-inline: 10px; }
+  #language { padding: 6px 3px; font-size: 12px; }
+}

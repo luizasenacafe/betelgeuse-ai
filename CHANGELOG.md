@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 Preview · English and Brazilian Portuguese
+
+- Switch languages in the web app, Windows app and server panel. Each saves its own preference.
+- Localize built-in assistants while retaining conversation history, custom instructions and drafts.
+- Add English and Brazilian Portuguese user guides, English screenshots and a bilingual Windows installer.
+
 ## Live star — 2026-12-12
 
 - Replaced the static background with a real-time red supergiant (`web/star.js`, WebGL): convective cells, glowing fissures, limb darkening, corona, pulsation, and pointer parallax. It dims behind conversations and brightens while the model generates.

@@ -4,7 +4,7 @@
 
 Web and desktop are clients. LM Studio owns downloading, loading, and inference. The gateway adds authentication, validation, and scheduling around an OpenAI-compatible upstream API.
 
-The desktop uses Qt widgets, custom spatial visuals, and SQLite. Its profiles are organizational containers, not independently authenticated accounts. The browser holds conversations and keys in memory, stores the persona gallery in `localStorage`, and renders model output through a small Markdown subset built from DOM text nodes (no HTML injection).
+The desktop uses Qt widgets, custom spatial visuals, and SQLite. Its profiles are organizational containers, not independently authenticated accounts. The browser holds conversations and keys in memory, stores the language preference and persona gallery in `localStorage`, and renders model output through a small Markdown subset built from DOM text nodes (no HTML injection).
 
 `panel.py` manages keys locally. `manage.py` supervises the API and optional tunnel process, reports status, and supports Windows-login startup. Administration is not exposed through public HTTP routes.
 
@@ -45,7 +45,7 @@ Completed jobs expire after roughly ten minutes, with periodic cleanup and a cou
 | Data | Location |
 | --- | --- |
 | Browser chat and key | Tab memory |
-| Browser persona gallery | `localStorage` of the site origin |
+| Browser persona gallery and language preference | `localStorage` of the site origin |
 | Desktop profiles, history, lists | Local SQLite in `%LOCALAPPDATA%\AuroraAI` |
 | Key verifiers and administrative labels | Private SQLite in `%LOCALAPPDATA%\AuroraServer` |
 | Jobs and responses | Temporary gateway memory |

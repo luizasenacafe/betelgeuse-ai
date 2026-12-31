@@ -1,5 +1,6 @@
 """Aurora's native visual components; no external assets or web views."""
 import math
+from languages import tr
 from PySide6.QtCore import Qt, QTimer, QRectF, QPointF, QPropertyAnimation, QEasingCurve
 from PySide6.QtGui import QColor, QPainter, QPen, QLinearGradient, QRadialGradient, QPainterPath, QIcon, QPixmap
 from PySide6.QtWidgets import QWidget, QStackedWidget, QGraphicsOpacityEffect, QPushButton, QVBoxLayout, QHBoxLayout, QLabel, QScrollArea, QFrame, QApplication, QComboBox
@@ -93,7 +94,7 @@ class AmbientHero(QWidget):
         super().__init__(parent); self.phase=0.; self.motion=True; self.compact=compact
         self.setMinimumHeight(180 if compact else 250)
         lay=QVBoxLayout(self); lay.setContentsMargins(28,23,28,23); lay.setSpacing(10)
-        tag=QLabel('B E T E L G E U S E   /   IA LOCAL • PRIVACIDADE'); tag.setObjectName('eyebrow'); lay.addWidget(tag)
+        tag=QLabel(tr('B E T E L G E U S E   /   LOCAL AI • PRIVACY')); tag.setObjectName('eyebrow'); lay.addWidget(tag)
         lay.addStretch()
         self.heading=QLabel(title); self.heading.setObjectName('heroTitle'); self.heading.setWordWrap(True); lay.addWidget(self.heading)
         self.description=QLabel(subtitle); self.description.setObjectName('heroText'); self.description.setWordWrap(True); lay.addWidget(self.description)
@@ -233,7 +234,7 @@ class ConversationView(QScrollArea):
             bubble.setStyleSheet(f'QFrame {{background:{bg}; border:1px solid {border}; border-radius:16px;}} QLabel {{border:none; background:transparent;}}')
             bl=QVBoxLayout(bubble); bl.setContentsMargins(18,11,18,17); bl.setSpacing(8)
             head=QHBoxLayout(); who=QLabel(name if user else '✦  Betelgeuse'); who.setTextFormat(Qt.TextFormat.PlainText); who.setStyleSheet('color:#f0b5a3; font-size:12px; font-weight:600;'); head.addWidget(who); head.addStretch()
-            copy=QPushButton('Copiar'); copy.setObjectName('quiet'); copy.setAccessibleName('Copiar mensagem'); copy.setCursor(Qt.CursorShape.PointingHandCursor)
+            copy=QPushButton(tr('Copy')); copy.setObjectName('quiet'); copy.setAccessibleName(tr('Copy message')); copy.setCursor(Qt.CursorShape.PointingHandCursor)
             copy.clicked.connect(lambda checked=False, text=msg['content'], btn=copy: self.copy_text(text,btn)); head.addWidget(copy); bl.addLayout(head)
             text=QLabel(msg['content']); text.setTextFormat(Qt.TextFormat.PlainText); text.setWordWrap(True); text.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse | Qt.TextInteractionFlag.TextSelectableByKeyboard); text.setStyleSheet('color:#eee5f6; font-size:15px; border:none; background:transparent;'); bl.addWidget(text)
             if user: rl.addStretch(1)
@@ -243,7 +244,7 @@ class ConversationView(QScrollArea):
         self.messages.addStretch(); self.resize_bubbles()
         QTimer.singleShot(0,self.scroll_bottom)
     def copy_text(self,text,btn):
-        QApplication.clipboard().setText(text); btn.setText('Copiado ✓')
+        QApplication.clipboard().setText(text); btn.setText(tr('Copied ✓'))
     def scroll_bottom(self):
         bar=self.verticalScrollBar(); bar.setValue(bar.maximum())
     def resize_bubbles(self):

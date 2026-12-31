@@ -40,22 +40,22 @@ kbd{border:1px solid #d9c5bf;background:#fff}
 table{width:100%;border-collapse:collapse;font-size:10.5pt;margin:10px 0;break-inside:avoid}
 th,td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid #e3d5d0}
 th{font-size:9.5pt;letter-spacing:.5px;color:#7a4a44;background:#f8efe9}
-.shot{display:block;width:82%;margin-left:auto;margin-right:auto;border:1px solid #d9c5bf;border-radius:8px;margin:12px 0;break-inside:avoid}
+.shot{display:block;width:58%;border:1px solid #d9c5bf;border-radius:8px;margin:12px auto;break-inside:avoid}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{border:1px solid #e3d5d0;border-radius:8px;padding:12px 14px;break-inside:avoid}
 .card h3{margin-top:0}
 footer{margin-top:36px;font-size:9.5pt;color:#7a6468;border-top:1px solid #e3d5d0;padding-top:10px}
 .screen-only{margin-bottom:24px}
 .screen-only a{display:inline-block;padding:9px 14px;border:1px solid #c65343;border-radius:8px;text-decoration:none;margin-right:8px}
-@media print{html,body{background:#fff}body{padding:0;max-width:none}.screen-only{display:none}}
+@media print{section:last-of-type table{font-size:10pt;line-height:1.35} section:last-of-type td{padding:4px 8px} footer{margin-top:10px} section:last-of-type{margin-top:16px} html,body{background:#fff}body{padding:0;max-width:none}.screen-only{display:none}}
 </style>
 </head>
 <body>
-<p class="screen-only"><a href="./">← Voltar à Betelgeuse</a><a href="downloads/Manual-Betelgeuse.pdf" download>↓ Baixar este manual em PDF</a></p>
+<p class="screen-only"><a href="./">← Voltar à Betelgeuse</a><a href="downloads/Manual-Betelgeuse.pdf" download>↓ Baixar PDF</a><a href="manual-en.html" lang="en">English</a></p>
 
 <div class="cover">
   <div class="star"></div>
-  <p class="eyebrow">MANUAL DE USO · VERSÃO WEB 0.5</p>
+  <p class="eyebrow">MANUAL DE USO · VERSÃO 0.6</p>
   <h1>Betelgeuse A.I.</h1>
   <p class="lead">Seus modelos, sua infraestrutura, seu universo. Um guia passo a passo para conversar com IAs que rodam no seu computador ou no servidor de alguém em quem você confia.</p>
   <ol class="toc">
@@ -74,7 +74,7 @@ footer{margin-top:36px;font-size:9.5pt;color:#7a6468;border-top:1px solid #e3d5d
 
 <section class="page">
   <h2>1 · O que é a Betelgeuse</h2>
-  <p>A Betelgeuse é uma interface de conversa para modelos de IA que <strong>você</strong> escolhe e controla. O site não contém nenhum modelo: ele apenas conversa com um programa que executa o modelo, o <strong>LM Studio</strong>. Você decide onde esse programa roda.</p>
+  <p>A Betelgeuse é uma interface de conversa para modelos de IA que <strong>você</strong> escolhe e controla. O site não contém nenhum modelo: ele apenas conversa com um programa que executa o modelo, o <strong>LM Studio</strong>. Escolha <kbd>PT-BR</kbd> ou <kbd>English</kbd> no topo do site ou na barra lateral do aplicativo. A troca preserva suas mensagens e instruções personalizadas.</p>
   <div class="two">
     <div class="card"><h3>No seu computador</h3><p>O LM Studio roda no mesmo PC em que você abre o site. As mensagens não saem da sua máquina. Exige um computador com memória suficiente para o modelo.</p></div>
     <div class="card"><h3>Em um servidor Betelgeuse</h3><p>Alguém (você ou um amigo) deixa o LM Studio rodando em um PC e compartilha o acesso. Quem usa só precisa de um <strong>endereço</strong> e de uma <strong>chave</strong>.</p></div>
@@ -185,11 +185,13 @@ footer{margin-top:36px;font-size:9.5pt;color:#7a6468;border-top:1px solid #e3d5d
   </ol>
   <div class="warn">O instalador ainda não tem assinatura digital, então o Windows pode pedir confirmação. Baixe apenas pelo site ou pela página de Releases do projeto, e não desative as proteções do sistema para instalar.</div>
 
-  <h2 style="margin-top:28px">8 · Privacidade em linguagem simples</h2>
+</section>
+<section class="page">
+  <h2>8 · Privacidade em linguagem simples</h2>
   <ul>
     <li><strong>Modo local:</strong> a conversa vai do navegador direto para o LM Studio do seu PC.</li>
     <li><strong>Modo servidor:</strong> mensagens e histórico da conversa vão por HTTPS até o PC de quem hospeda. Confie nessa pessoa. O túnel (Cloudflare) participa do transporte.</li>
-    <li><strong>No navegador:</strong> conversas e chaves vivem só na memória da aba. Apenas a galeria de IAs é salva no navegador.</li>
+    <li><strong>No navegador:</strong> conversas e chaves vivem só na memória da aba. A galeria de IAs e o idioma ficam salvos no navegador.</li>
     <li><strong>No servidor:</strong> as chaves são guardadas como verificadores, não em texto puro. As respostas ficam na memória por cerca de dez minutos.</li>
     <li>O site não tem conta, anúncios nem análise de uso. Ainda assim, nenhuma ferramenta promete privacidade absoluta.</li>
   </ul>
@@ -210,7 +212,7 @@ footer{margin-top:36px;font-size:9.5pt;color:#7a6468;border-top:1px solid #e3d5d
     <tr><td>Minhas IAs sumiram</td><td>Os dados do site foram limpos ou você trocou de navegador. Use <kbd>Importar</kbd> com o arquivo exportado.</td></tr>
   </table>
   <div class="note"><strong>Site em outro endereço?</strong> O servidor só aceita pedidos vindos de sites autorizados. O endereço oficial <code>https://luizasenacafe.github.io</code> já vem liberado. Para outro site, inclua a origem em <code>web_origins</code> no arquivo <code>%LOCALAPPDATA%\AuroraServer\config.json</code> e reinicie o servidor.</div>
-  <footer>Betelgeuse A.I. é um protótipo funcional de código aberto (licença MIT), não um serviço gerenciado. A IA pode cometer erros: confira informações importantes. Dúvidas e sugestões: github.com/luizasenacafe/betelgeuse-ai/issues</footer>
+  <footer>Betelgeuse A.I. · Protótipo de código aberto (MIT). Confira respostas importantes. <a href="https://github.com/luizasenacafe/betelgeuse-ai/issues">Relatar problema</a></footer>
 </section>
 </body>
 </html>

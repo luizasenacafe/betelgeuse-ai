@@ -1,5 +1,11 @@
 # Validation record
 
+## 0.6.0 Preview
+
+- English and Brazilian Portuguese were tested in the web app at desktop and mobile viewport sizes. A simulated model response was used to check preservation of chat, model selection and drafts. The server panel was tested with mocked supervisor and key data.
+- Desktop tests cover language changes with multiple profiles, an unsaved draft, model selection, temporary credentials, notes and user instructions. These tests use local fixtures without real model inference.
+- Windows x64 installer, unsigned, SHA-256 `551872f190bb5ae837ec530fb1ca49436f885c937e222a96ae16d68ff98c29ed`
+
 ## Pages migration and web 0.5: December 12, 2026
 
 Executed on Windows with Python 3.13:

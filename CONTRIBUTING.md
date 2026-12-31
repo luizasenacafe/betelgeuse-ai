@@ -1,6 +1,6 @@
 # Contributing
 
-Use English for issues, pull requests, and documentation. The current UI is primarily Brazilian Portuguese; coordinate localization rather than mixing languages within a screen.
+Use English for issues, pull requests, and documentation. Write interface copy in English and add the Brazilian Portuguese equivalent to `web/languages.js` or `betelgeuse-python/source/languages.py`. Check both languages and keep translations separate from user content.
 
 1. Read the architecture and privacy documents.
 2. Keep each change focused.
